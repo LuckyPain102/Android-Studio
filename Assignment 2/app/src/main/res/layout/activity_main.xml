@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <!-- App Name -->
+            <TextView
+                android:id="@+id/tvAppName"
+                style="@style/CarHeading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="CAR RENTAL"
+                android:textSize="32sp"
+                android:gravity="center"
+                android:layout_marginTop="48dp"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- Balance and Dark Mode -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvBalance"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Balance: 500 Credits"
+                    android:textColor="#000000"
+                    android:textStyle="bold"
+                    android:textSize="16sp"/>
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/switchDarkMode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Dark Mode"
+                    android:textColor="#000000"/>
+            </LinearLayout>
+
+            <!-- Search -->
+            <androidx.appcompat.widget.SearchView
+                android:id="@+id/searchView"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/search_background"
+                android:queryHint="Search cars..."
+                android:iconifiedByDefault="false"
+                android:padding="4dp"/>
+
+            <!-- Sort -->
+            <Button
+                android:id="@+id/btnSort"
+                style="@style/CarButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:text="Sort Cars"/>
+
+            <!-- Car Image -->
+            <ImageView
+                android:id="@+id/imgCar"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:background="#DDDDDD"
+                android:scaleType="centerCrop"
+                android:contentDescription="Car image"/>
+
+            <!-- Car Name -->
+            <TextView
+                android:id="@+id/tvCarName"
+                style="@style/CarHeading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Toyota Camry"/>
+
+            <!-- Car Year -->
+            <TextView
+                android:id="@+id/tvCarYear"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Year: 2023"
+                android:textColor="#000000"
+                android:textSize="14sp"/>
+
+            <!-- Kilometres -->
+            <TextView
+                android:id="@+id/tvCarKilometres"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Kilometres: 15000 km"
+                android:textColor="#000000"
+                android:textSize="14sp"/>
+
+            <!-- Rating -->
+            <RatingBar
+                android:id="@+id/ratingBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:numStars="5"
+                android:stepSize="0.5"
+                android:isIndicator="true"/>
+
+            <!-- Daily Cost -->
+            <TextView
+                android:id="@+id/tvDailyCost"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="50 Credits / Day"
+                android:textColor="#000000"
+                android:textStyle="bold"
+                android:textSize="16sp"/>
+
+            <!-- Favourite and Position -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnFavourite"
+                    style="@style/CarButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="♡ Favourite"/>
+
+                <TextView
+                    android:id="@+id/tvCarPosition"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="end"
+                    android:text="1 / 5"
+                    android:textColor="#000000"/>
+            </LinearLayout>
+
+            <!-- Next and Rent Buttons -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnNext"
+                    style="@style/CarButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:text="Next"/>
+
+                <Button
+                    android:id="@+id/btnRent"
+                    style="@style/CarButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:text="Rent"/>
+            </LinearLayout>
+
+            <!-- Favourite and Rented Cars -->
+            <TextView
+                android:id="@+id/tvFavourites"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="20dp"
+                android:text="Favourites: None&#10;&#10;Rented Cars: None"
+                android:textColor="#000000"
+                android:textSize="14sp"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
