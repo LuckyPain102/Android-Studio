@@ -17,7 +17,6 @@
             android:orientation="vertical"
             android:padding="12dp">
 
-            <!-- App Name -->
             <TextView
                 android:id="@+id/tvAppName"
                 style="@style/CarHeading"
@@ -29,7 +28,6 @@
                 android:layout_marginTop="48dp"
                 android:layout_marginBottom="12dp"/>
 
-            <!-- Balance and Dark Mode -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -55,7 +53,6 @@
                     android:textColor="#000000"/>
             </LinearLayout>
 
-            <!-- Search -->
             <androidx.appcompat.widget.SearchView
                 android:id="@+id/searchView"
                 android:layout_width="match_parent"
@@ -67,7 +64,6 @@
                 android:iconifiedByDefault="false"
                 android:padding="4dp"/>
 
-            <!-- Sort -->
             <Button
                 android:id="@+id/btnSort"
                 style="@style/CarButton"
@@ -76,7 +72,6 @@
                 android:layout_gravity="end"
                 android:text="Sort Cars"/>
 
-            <!-- Car Image -->
             <ImageView
                 android:id="@+id/imgCar"
                 android:layout_width="match_parent"
@@ -85,7 +80,6 @@
                 android:scaleType="centerCrop"
                 android:contentDescription="Car image"/>
 
-            <!-- Car Name -->
             <TextView
                 android:id="@+id/tvCarName"
                 style="@style/CarHeading"
@@ -94,7 +88,6 @@
                 android:layout_marginTop="8dp"
                 android:text="Toyota Camry"/>
 
-            <!-- Car Year -->
             <TextView
                 android:id="@+id/tvCarYear"
                 android:layout_width="match_parent"
@@ -103,7 +96,6 @@
                 android:textColor="#000000"
                 android:textSize="14sp"/>
 
-            <!-- Kilometres -->
             <TextView
                 android:id="@+id/tvCarKilometres"
                 android:layout_width="match_parent"
@@ -112,7 +104,6 @@
                 android:textColor="#000000"
                 android:textSize="14sp"/>
 
-            <!-- Rating -->
             <RatingBar
                 android:id="@+id/ratingBar"
                 android:layout_width="wrap_content"
@@ -121,7 +112,6 @@
                 android:stepSize="0.5"
                 android:isIndicator="true"/>
 
-            <!-- Daily Cost -->
             <TextView
                 android:id="@+id/tvDailyCost"
                 android:layout_width="match_parent"
@@ -132,7 +122,6 @@
                 android:textStyle="bold"
                 android:textSize="16sp"/>
 
-            <!-- Favourite and Position -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -156,7 +145,6 @@
                     android:textColor="#000000"/>
             </LinearLayout>
 
-            <!-- Next and Rent Buttons -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -179,9 +167,16 @@
                     android:layout_weight="1"
                     android:layout_marginStart="4dp"
                     android:text="Rent"/>
+
             </LinearLayout>
 
-            <!-- Favourite and Rented Cars -->
+            <Button
+                android:id="@+id/btnViewAvailableCars"
+                style="@style/CarButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="View Available Cars"/>
+
             <TextView
                 android:id="@+id/tvFavourites"
                 android:layout_width="match_parent"

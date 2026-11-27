@@ -18,7 +18,6 @@ class MainActivity : AppCompatActivity() {
     private var currentPosition = 0
     private var isDarkMode = false
 
-    // Separate list for searching and sorting
     private var displayedCars = CarData.cars.toMutableList()
 
     private lateinit var main: ConstraintLayout
@@ -42,7 +41,6 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-            // Connect XML components
         main = findViewById(R.id.main)
 
         tvBalance = findViewById(R.id.tvBalance)
@@ -58,6 +56,7 @@ class MainActivity : AppCompatActivity() {
 
         val btnNext = findViewById<Button>(R.id.btnNext)
         val btnSort = findViewById<Button>(R.id.btnSort)
+        val btnViewAvailableCars = findViewById<Button>(R.id.btnViewAvailableCars)
 
         btnFavourite = findViewById(R.id.btnFavourite)
         btnRent = findViewById(R.id.btnRent)
@@ -66,19 +65,21 @@ class MainActivity : AppCompatActivity() {
 
         val searchView = findViewById<SearchView>(R.id.searchView)
 
-        // Display initial information
         displayCar()
         displayBalance()
         displayFavouritesAndRented()
         updateDarkMode()
 
-        // Dark Mode
+        btnViewAvailableCars.setOnClickListener {
+            val intent = Intent(this, AvailableCarsActivity::class.java)
+            startActivity(intent)
+        }
+
         switchDarkMode.setOnCheckedChangeListener { _, checked ->
             isDarkMode = checked
             updateDarkMode()
         }
 
-        // Search cars
         searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
 
             override fun onQueryTextSubmit(query: String?): Boolean {
@@ -101,7 +102,6 @@ class MainActivity : AppCompatActivity() {
             }
         })
 
-        // Sort menu
         btnSort.setOnClickListener {
 
             val popupMenu = PopupMenu(this, btnSort)
@@ -136,7 +136,6 @@ class MainActivity : AppCompatActivity() {
             popupMenu.show()
         }
 
-        // Favourite button
         btnFavourite.setOnClickListener {
 
             if (displayedCars.isNotEmpty()) {
@@ -156,7 +155,6 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // Next button
         btnNext.setOnClickListener {
 
             if (displayedCars.isNotEmpty()) {
@@ -171,7 +169,6 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // Rent button
         btnRent.setOnClickListener {
 
             if (displayedCars.isNotEmpty()) {
@@ -188,7 +185,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // Display selected car
     private fun displayCar() {
 
         if (displayedCars.isEmpty()) {
@@ -213,7 +209,6 @@ class MainActivity : AppCompatActivity() {
 
         val car = displayedCars[currentPosition]
 
-        // Display car image
         imgCar.setImageResource(car.image)
 
         tvCarName.text = "${car.name} ${car.model}"
@@ -233,12 +228,10 @@ class MainActivity : AppCompatActivity() {
         btnRent.isEnabled = true
     }
 
-    // Display balance
     private fun displayBalance() {
         tvBalance.text = "Balance: ${CarData.balance} Credits"
     }
 
-    // Display Favourite Cars and Rented Cars
     private fun displayFavouritesAndRented() {
 
         var displayText = "Favourites:\n"
@@ -263,7 +256,6 @@ class MainActivity : AppCompatActivity() {
         tvFavourites.text = displayText
     }
 
-    // Dark Mode
     private fun updateDarkMode() {
 
         if (isDarkMode) {
@@ -298,13 +290,11 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // Refresh screen after returning from RentalActivity
     override fun onResume() {
         super.onResume()
 
         if (::tvBalance.isInitialized) {
 
-            // Refresh available cars after rental
             displayedCars = CarData.cars.toMutableList()
             currentPosition = 0
 
