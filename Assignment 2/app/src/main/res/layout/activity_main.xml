@@ -167,7 +167,6 @@
                     android:layout_weight="1"
                     android:layout_marginStart="4dp"
                     android:text="Rent"/>
-
             </LinearLayout>
 
             <Button
@@ -176,6 +175,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="View Available Cars"/>
+
+            <Button
+                android:id="@+id/btnCancelRental"
+                style="@style/CarButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cancel Rental"/>
 
             <TextView
                 android:id="@+id/tvFavourites"

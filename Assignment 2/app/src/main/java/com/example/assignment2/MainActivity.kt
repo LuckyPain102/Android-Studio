@@ -8,9 +8,11 @@ import android.widget.RatingBar
 import android.widget.TextView
 import android.widget.ImageView
 import android.widget.PopupMenu
+import android.widget.Toast
 import androidx.appcompat.widget.SwitchCompat
 import androidx.appcompat.widget.SearchView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AlertDialog
 import androidx.constraintlayout.widget.ConstraintLayout
 
 class MainActivity : AppCompatActivity() {
@@ -57,6 +59,7 @@ class MainActivity : AppCompatActivity() {
         val btnNext = findViewById<Button>(R.id.btnNext)
         val btnSort = findViewById<Button>(R.id.btnSort)
         val btnViewAvailableCars = findViewById<Button>(R.id.btnViewAvailableCars)
+        val btnCancelRental = findViewById<Button>(R.id.btnCancelRental)
 
         btnFavourite = findViewById(R.id.btnFavourite)
         btnRent = findViewById(R.id.btnRent)
@@ -72,7 +75,12 @@ class MainActivity : AppCompatActivity() {
 
         btnViewAvailableCars.setOnClickListener {
             val intent = Intent(this, AvailableCarsActivity::class.java)
+            intent.putExtra("darkMode", isDarkMode)
             startActivity(intent)
+        }
+
+        btnCancelRental.setOnClickListener {
+            cancelRental()
         }
 
         switchDarkMode.setOnCheckedChangeListener { _, checked ->
@@ -185,6 +193,52 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun cancelRental() {
+
+        if (CarData.rentedCars.isEmpty()) {
+            Toast.makeText(
+                this,
+                "No rentals to cancel",
+                Toast.LENGTH_SHORT
+            ).show()
+            return
+        }
+
+        val rentalOptions = CarData.rentedCars.map {
+            "${it.car.name} ${it.car.model} - ${it.totalCost} Credits"
+        }.toTypedArray()
+
+        AlertDialog.Builder(this)
+            .setTitle("Select a Rental to Cancel")
+            .setItems(rentalOptions) { _, position ->
+
+                val rental = CarData.rentedCars[position]
+
+                CarData.balance += rental.totalCost
+
+                CarData.rentedCars.removeAt(position)
+
+                if (!CarData.cars.contains(rental.car)) {
+                    CarData.cars.add(rental.car)
+                }
+
+                displayedCars = CarData.cars.toMutableList()
+                currentPosition = 0
+
+                displayCar()
+                displayBalance()
+                displayFavouritesAndRented()
+
+                Toast.makeText(
+                    this,
+                    "${rental.car.name} ${rental.car.model} cancelled. ${rental.totalCost} Credits refunded.",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+            .setNegativeButton("Close", null)
+            .show()
+    }
+
     private fun displayCar() {
 
         if (displayedCars.isEmpty()) {
@@ -250,7 +304,9 @@ class MainActivity : AppCompatActivity() {
         if (CarData.rentedCars.isEmpty()) {
             displayText += "None"
         } else {
-            displayText += CarData.rentedCars.joinToString("\n")
+            displayText += CarData.rentedCars.joinToString("\n") {
+                "${it.car.name} ${it.car.model} - ${it.totalCost} Credits"
+            }
         }
 
         tvFavourites.text = displayText

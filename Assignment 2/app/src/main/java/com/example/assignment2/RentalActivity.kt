@@ -35,7 +35,6 @@ class RentalActivity : AppCompatActivity() {
         val btnSave = findViewById<Button>(R.id.btnSave)
         val btnCancel = findViewById<Button>(R.id.btnCancel)
 
-        // Receive the selected car
         selectedCar = intent.getParcelableExtra<Car>("car")
 
         val car = selectedCar
@@ -46,10 +45,8 @@ class RentalActivity : AppCompatActivity() {
             return
         }
 
-        // Display selected car image
         imgRentalCar.setImageResource(car.image)
 
-        // Display car information
         tvRentalTitle.text = "Rent a Car"
         tvRentalBalance.text = "Balance: ${CarData.balance} Credits"
         tvRentalCarName.text = "${car.name} ${car.model}"
@@ -58,7 +55,6 @@ class RentalActivity : AppCompatActivity() {
 
         tvDailyPrice.text = "${car.dailyCost} Credits / Day"
 
-        // Calculate rental cost
         fun updateTotalCost() {
             val total = car.dailyCost * rentalDays
 
@@ -66,7 +62,6 @@ class RentalActivity : AppCompatActivity() {
             tvTotalCost.text = "Total Cost: $total Credits"
         }
 
-        // Choose rental duration (1-7 days)
         seekDays.max = 6
         seekDays.progress = 0
 
@@ -90,7 +85,6 @@ class RentalActivity : AppCompatActivity() {
 
         updateTotalCost()
 
-        // Save rental
         btnSave.setOnClickListener {
 
             val total = car.dailyCost * rentalDays
@@ -113,7 +107,7 @@ class RentalActivity : AppCompatActivity() {
                 CarData.balance -= total
 
                 CarData.rentedCars.add(
-                    "${car.name} ${car.model} - $rentalDays days - $total Credits"
+                    RentalRecord(car, total)
                 )
 
                 CarData.cars.remove(car)
@@ -128,7 +122,6 @@ class RentalActivity : AppCompatActivity() {
             }
         }
 
-        // Cancel rental
         btnCancel.setOnClickListener {
             Toast.makeText(
                 this,
@@ -139,7 +132,6 @@ class RentalActivity : AppCompatActivity() {
             finish()
         }
 
-        // Dark Mode
         val isDarkMode = intent.getBooleanExtra("darkMode", false)
 
         if (isDarkMode) {
