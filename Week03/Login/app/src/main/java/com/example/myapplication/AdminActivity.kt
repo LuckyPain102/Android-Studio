@@ -16,6 +16,8 @@ class AdminActivity : AppCompatActivity() {
 
         val intent = getIntent()
         val username = intent.getStringExtra("Username")
+        val password = intent.getStringExtra("Pass")
+
         val txtUsername = findViewById<TextView>(R.id.txtUsername)
         txtUsername.text = "Welcome, ${username ?: "Admin"}!"
 

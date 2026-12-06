@@ -1,12 +1,13 @@
-
 package com.example.myapplication
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
@@ -14,6 +15,17 @@ import androidx.lifecycle.ViewModelProvider
 class LoginActivity : AppCompatActivity() {
 
     lateinit var viewModel: SampleViewModel
+
+    // Receive the result returned from AdminActivity
+    private val getResult =
+        registerForActivityResult(
+            ActivityResultContracts.StartActivityForResult()
+        ) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                val value = result.data?.getStringExtra("Test1")
+                Toast.makeText(this, value, Toast.LENGTH_SHORT).show()
+            }
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,9 +49,24 @@ class LoginActivity : AppCompatActivity() {
                     ) {
                         viewModel.incrementBadgeCount()
 
-                        val intent = Intent(this, AdminActivity::class.java)
-                        intent.putExtra("Username", txtUser.text.toString())
-                        startActivity(intent)
+                        val intent = Intent(
+                            this,
+                            AdminActivity::class.java
+                        )
+
+                        intent.putExtra(
+                            "Username",
+                            txtUser.text.toString()
+                        )
+
+                        intent.putExtra(
+                            "Pass",
+                            txtPass.text.toString()
+                        )
+
+                        // Open AdminActivity and wait for its result
+                        getResult.launch(intent)
+
                     } else {
                         Toast.makeText(
                             this,
@@ -66,4 +93,3 @@ class LoginActivity : AppCompatActivity() {
         ).show()
     }
 }
-
